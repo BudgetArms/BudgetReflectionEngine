@@ -24,7 +24,7 @@ TextComponent::TextComponent(GameObject& owner, const std::string& text, std::sh
 {
     if(!font)
     {
-        font = ResourceManager::GetInstance().LoadFont(m_DefaultFontPath, m_DefaultFontSize);
+        font = ResourceManager::GetInstance().LoadFont(m_DefaultFontPath, static_cast<uint8_t>(m_DefaultFontSize));
     }
 
     m_Font = std::move(font);
