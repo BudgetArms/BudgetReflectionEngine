@@ -1,7 +1,7 @@
 ﻿cmake_minimum_required(VERSION 4.0.0)
 project(BudgetEngine)
 
-message("\nBudgetArmsEngine CMake:")
+message("\nBudgetReflectionEngine CMake:")
 
 set(ENGINE_NAME BudgetEngine PARENT_SCOPE)
 set(ENGINE_NAME BudgetEngine)
