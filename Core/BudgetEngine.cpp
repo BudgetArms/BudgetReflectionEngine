@@ -7,6 +7,7 @@
 
 // STD includes
 #include <chrono>
+#include <meta>
 #include <print>
 #include <sstream>
 #include <stdexcept>
@@ -45,9 +46,8 @@
 #endif
 
 
-// BudgetArmsEngine includes
+// BudgetEngine includes
 #include "Core/EventQueue.hpp"
-#include "Core/HelperFunctions.hpp"
 #include "Core/Logger.hpp"
 #include "Core/Renderer.hpp"
 #include "Core/ServiceLocator.hpp"
