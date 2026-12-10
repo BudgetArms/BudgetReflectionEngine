@@ -17,6 +17,9 @@ if(EMSCRIPTEN)
     set(BUILD_SHARED_LIBS OFF)
 endif()
 
+if(NOT MSVC)
+    add_compile_options(-std=c++26 -freflection)
+endif()
 
 add_library(${ENGINE_NAME} STATIC
     "Core/BudgetEngine.cpp"
@@ -81,6 +84,13 @@ add_library(${ENGINE_NAME} STATIC
     "Wrappers/Texture2D.cpp"
 )
 
+# Set C++ 26 Standard
+set_target_properties(${ENGINE_NAME} PROPERTIES
+    CXX_STANDARD_REQUIRED ON
+    CXX_STANDARD 26
+    CXX_EXTENSIONS OFF
+)
+
 if(NOT EMSCRIPTEN)
     target_sources(${ENGINE_NAME} PRIVATE
         "Sounds/MixerSoundSystem.cpp"
@@ -101,8 +111,8 @@ if(STEAMWORKS_ENABLED)
 endif()
 
 
-# Enable C++23 features
-target_compile_features(${ENGINE_NAME} PUBLIC cxx_std_23)
+# Enable C++26 features
+target_compile_features(${ENGINE_NAME} PUBLIC cxx_std_26)
 
 # Compile at max warning level + treat warnings as errors
 if(MSVC)
